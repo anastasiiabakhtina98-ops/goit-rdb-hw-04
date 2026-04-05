@@ -1,0 +1,13 @@
+USE `goit-rdb-hw-03`;
+
+SELECT *
+FROM employees e  
+LEFT JOIN orders o ON e.employee_id = o.employee_id  
+LEFT JOIN order_details od ON o.id = od.order_id     
+LEFT JOIN products p ON od.product_id = p.id
+LEFT JOIN customers c ON o.customer_id = c.id
+LEFT JOIN shippers sh ON o.shipper_id = sh.id
+LEFT JOIN categories cat ON p.category_id = cat.id
+LEFT JOIN suppliers sup ON p.supplier_id = sup.id;
+
+-- Після зміни типу об'єднання з INNER JOIN на LEFT JOIN, якщо починати з таблиці працівників, кількість рядків у таблиці збільшилася на 1: з 518 до 519. У нашій базі даних є 10 співробітників (employees), але лише 9 із них мають пов'язані записи в таблиці замовлень (orders). Оператори LEFT/RIGHT JOIN повертають усі рядки з головної (лівої або правої) таблиці, навіть якщо для них немає збігів у приєднаній таблиці. Коли ми застосували LEFT JOIN до таблиці employees, база даних примусово включила в результат того самого 10-го співробітника без замовлень. Оскільки даних про його замовлення не існує, SQL автоматично заповнив ці відсутні поля значеннями NULL. Саме цей єдиний "порожній" рядок і дав нам збільшення загальної кількості до 519.

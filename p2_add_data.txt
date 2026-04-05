@@ -1,0 +1,24 @@
+-- 1. Додаємо авторів
+INSERT INTO authors (author_name) VALUES 
+('Володимир Станчишин'), 
+('Джон Срелекі');
+
+-- 2. Додаємо жанри
+INSERT INTO genres (genre_name) VALUES 
+('Психологія'), 
+('Саморозвиток');
+
+-- 3. Додаємо користувачів
+INSERT INTO users (username, email) VALUES 
+('Anastasiia', 'anastasiia@example.com'), 
+('Arsen', 'arsen@example.com');
+
+-- 4. Додаємо книги (використовуємо ID щойно створених авторів та жанрів: 1 та 2)
+INSERT INTO books (title, publication_year, author_id, genre_id) VALUES 
+('Стіни в моїй голові', 2020, 1, 1),
+('Кафе на краю світу', 2019, 2, 2);
+
+-- 5. Фіксуємо видачу книг (використовуємо існуючі book_id та user_id)
+INSERT INTO borrowed_books (book_id, user_id, borrow_date, return_date) VALUES 
+(1, 1, '2026-04-01', '2026-04-15'),
+(2, 2, '2026-04-05', '2026-04-20');

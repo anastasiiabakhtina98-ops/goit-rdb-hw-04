@@ -1,0 +1,25 @@
+USE `goit-rdb-hw-03`;
+
+SELECT 
+    cat.name AS category_name,                 -- Згруповано за іменем категорії 
+    COUNT(*) AS row_count,                     -- Кількість рядків у групі 
+    AVG(od.quantity) AS average_quantity       -- Середня кількість товару 
+FROM order_details od
+INNER JOIN orders o ON od.order_id = o.id
+INNER JOIN products p ON od.product_id = p.id
+INNER JOIN customers c ON o.customer_id = c.id
+INNER JOIN employees e ON o.employee_id = e.employee_id
+INNER JOIN shippers sh ON o.shipper_id = sh.id
+INNER JOIN categories cat ON p.category_id = cat.id
+INNER JOIN suppliers sup ON p.supplier_id = sup.id
+
+WHERE e.employee_id > 3 AND e.employee_id <= 10  -- Фільтр співробітників 
+
+GROUP BY cat.name                              -- Групування 
+
+HAVING average_quantity > 21                   -- Фільтр за середньою кількістю 
+
+ORDER BY row_count DESC                        -- Сортування за спаданням кількості 
+
+LIMIT 4                                        -- Виводимо лише 4 рядки 
+OFFSET 1;                                      -- Пропускаємо найперший рядок 
